@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Розумна школа: IoT та ШІ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 700px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .slides {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            display: none;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .slide-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .slide-title {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.2em;
+            color: #666;
+        }
+        
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .content-row {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+        
+        .content-item {
+            flex: 1;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .content-title {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon {
+            font-size: 1.5em;
+        }
+        
+        .content-text {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .diagram {
+            flex: 1;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .iot-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .flow-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .flow-circle {
+            width: 80px;
+            height: 80px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: white;
+            font-size: 1.5em;
+        }
+        
+        .flow-arrow {
+            font-size: 2em;
+            color: #667eea;
+            margin: 0 10px;
+        }
+        
+        .nav-buttons {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: #5a6fd8;
+        }
+        
+        .slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .security-grid, .energy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .grid-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .energy-item {
+            border-left-color: #ffc107;
+        }
+        
+        .conclusion-points {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .point {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .point-check {
+            color: #28a745;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slides">
+            <!-- Слайд 1 -->
+            <div class="slide active">
+                <div class="slide-counter">1/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">Розумна школа: Майбутнє вже тут</h1>
+                    <p class="slide-subtitle">Як IoT та ШІ забезпечують безпеку, комфорт та економію енергії</p>
+                </div>
+                <div class="slide-content">
+                    <div style="text-align: center; margin-top: 50px;">
+                        <div style="font-size: 4em; color: #667eea; margin-bottom: 20px;">🏫</div>
+                        <p style="font-size: 1.2em; color: #555; max-width: 600px; margin: 0 auto;">
+                            Інноваційна екосистема, де технології працють для безпеки та ефективності навчального процесу
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 2 -->
+            <div class="slide">
+                <div class="slide-counter">2/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">Що таке "Розумна школа"?</h1>
+                    <p class="slide-subtitle">Екосистема IoT пристроїв та ШІ для автоматизації</p>
+                </div>
+                <div class="slide-content">
+                    <div class="content-item">
+                        <h3 class="content-title">Основна концепція</h3>
+                        <p class="content-text">Фізичні пристрої (IoT) збирають дані, а програмне забезпечення на основі ШІ аналізує їх для автоматичного прийняття рішень без участі людини.</p>
+                    </div>
+                    <div class="diagram">
+                        <div class="iot-flow">
+                            <div class="flow-item">
+                                <div class="flow-circle">📊</div>
+                                <div>Датчики IoT</div>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-item">
+                                <div class="flow-circle">🌐</div>
+                                <div>Мережа</div>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-item">
+                                <div class="flow-circle">☁️</div>
+                                <div>Хмара з ШІ</div>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-item">
+                                <div class="flow-circle">⚡</div>
+                                <div>Автоматичні команди</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 3 -->
+            <div class="slide">
+                <div class="slide-counter">3/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">Датчики для економії енергії</h1>
+                    <p class="slide-subtitle">"Очі" та "вуха" енергоефективної школи</p>
+                </div>
+                <div class="slide-content">
+                    <div class="content-row">
+                        <div class="content-item">
+                            <h3 class="content-title"><span class="icon">🚶</span> Датчики руху</h3>
+                            <p class="content-text">Автоматичне вмикання/вимикання світла в класах, коридорах, туалетах, коли там нікого немає.</p>
+                        </div>
+                        <div class="content-item">
+                            <h3 class="content-title"><span class="icon">💡</span> Датчики освітленості</h3>
+                            <p class="content-text">Регулювання яскравості штучного світла в залежності від природного освітлення.</p>
+                        </div>
+                    </div>
+                    <div class="content-row">
+                        <div class="content-item">
+                            <h3 class="content-title"><span class="icon">🌡️</span> Датчики температури</h3>
+                            <p class="content-text">Система "розумного" опалення/вентиляції. Підтримання оптимальної температури.</p>
+                        </div>
+                        <div class="content-item">
+                            <h3 class="content-title"><span class="icon">⏱️</span> Розумний розклад</h3>
+                            <p class="content-text">Інтеграція з розкладом занять для ефективного планування роботи систем.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 4 -->
+            <div class="slide">
+                <div class="slide-counter">4/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">Датчики для безпеки та моніторингу</h1>
+                    <p class="slide-subtitle">Всебічний захист учнів та майна</p>
+                </div>
+                <div class="slide-content">
+                    <div class="content-row">
+                        <div class="content-item">
+                            <h3 class="content-title"><span class="icon">📹</span> Камери відеоспостереження</h3>
+                            <p class="content-text">Запис у реальному часі, моніторинг території школи, коридорів, входів. Основа для ШІ аналітики.</p>
+                        </div>
+                        <div class="content-item">
+                            <h3 class="content-title"><span class="icon">🚪</span> Датчики відкриття дверей</h3>
+                            <p class="content-text">Сигналізація на входах після закінчення робочого дня, контроль доступу.</p>
+                        </div>
+                    </div>
+                    <div class="content-row">
+                        <div class="content-item">
+                            <h3 class="content-title"><span class="icon">🎫</span> Система контролю доступу</h3>
+                            <p class="content-text">Безконтактні картки, браслети для обмеження доступу до школи та окремих приміщень.</p>
+                        </div>
+                        <div class="content-item">
+                            <h3 class="content-title"><span class="icon">🔥</span> Датчики диму та пожежі</h3>
+                            <p class="content-text">Миттєве виявлення небезпечних ситуацій та автоматичне сповіщення.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 5 -->
+            <div class="slide">
+                <div class="slide-counter">5/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">ШІ для автоматизації та економії</h1>
+                    <p class="slide-subtitle">Інтелектуальне управління ресурсами</p>
+                </div>
+                <div class="slide-content">
+                    <div class="content-item">
+                        <h3 class="content-title"><span class="icon">🌤️</span> Прогнозування наванження</h3>
+                        <p class="content-text">ШІ аналізує прогноз погоди, розклад занять та історичні дані для оптимального планування енерговитрат.</p>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                            <p><strong>Приклад:</strong> Якщо завтра похмуро і холодно, система заздалегідь підігріє школу до початку занять.</p>
+                        </div>
+                    </div>
+                    <div class="content-item">
+                        <h3 class="content-title"><span class="icon">💡</span> Адаптивне освітлення</h3>
+                        <p class="content-text">Створення ідеального, енергоефективного освітлення для кожного приміщення на основі аналізу даних з датчиків.</p>
+                    </div>
+                    <div class="diagram">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3em; margin-bottom: 10px;">🧠</div>
+                            <p>ШІ аналізує дані з різних джерел та приймає оптимальні рішення</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 6 -->
+            <div class="slide">
+                <div class="slide-counter">6/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">ШІ для безпеки та аналітики</h1>
+                    <p class="slide-subtitle">Проактивний захист за допомогою технологій</p>
+                </div>
+                <div class="slide-content">
+                    <div class="content-item">
+                        <h3 class="content-title"><span class="icon">👤</span> Розпізнавання облич та об'єктів</h3>
+                        <p class="content-text">Аналіз відеопотоку для виявлення сторонніх осіб, спроб проникнення, пошуку людей.</p>
+                    </div>
+                    <div class="content-item">
+                        <h3 class="content-title"><span class="icon">⚠️</span> Аналіз поведінки</h3>
+                        <p class="content-text">Виявлення нестандартних ситуацій (метушня, біг, падіння) та автоматичне сповіщення.</p>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                            <p><strong>Застосування:</strong> Запобігання булінгу, негайна реакція на надзвичайні події.</p>
+                        </div>
+                    </div>
+                    <div class="diagram">
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="display: inline-block; background: #e9ecef; padding: 20px; border-radius: 10px;">
+                                <div style="font-size: 2em;">📹 → 🧠 → 📱</div>
+                                <p>Відео → Аналіз ШІ → Миттєве сповіщення</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 7 -->
+            <div class="slide">
+                <div class="slide-counter">7/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">Як система забезпечує безпеку?</h1>
+                    <p class="slide-subtitle">Комплексний підхід до захисту</p>
+                </div>
+                <div class="slide-content">
+                    <div class="security-grid">
+                        <div class="grid-item">
+                            <h4>Проактивний захист</h4>
+                            <p>ШІ виявляє загрози до того, як вони стануть критичними</p>
+                        </div>
+                        <div class="grid-item">
+                            <h4>Миттєве сповіщення</h4>
+                            <p>Автоматичні сповіщення на телефони охорони та адміністрації</p>
+                        </div>
+                        <div class="grid-item">
+                            <h4>Контроль доступу</h4>
+                            <p>Чіткий контроль за тим, хто знаходиться в школі</p>
+                        </div>
+                        <div class="grid-item">
+                            <h4>Відеодокази</h4>
+                            <p>Запис усіх подій для подальшого розслідування</p>
+                        </div>
+                        <div class="grid-item" style="grid-column: 1 / -1;">
+                            <h4>Безпека під час евакуації</h4>
+                            <p>Точні дані про перебування людей в разі надзвичайної ситуації</p>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <div style="font-size: 3em;">🛡️</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 8 -->
+            <div class="slide">
+                <div class="slide-counter">8/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">Як система забезпечує економію енергії?</h1>
+                    <p class="slide-subtitle">Раціональне використання ресурсів</p>
+                </div>
+                <div class="slide-content">
+                    <div class="energy-grid">
+                        <div class="grid-item energy-item">
+                            <h4>Економія на освітленні</h4>
+                            <p>До <strong>40-60%</strong> завдяки автоматичному вмиканню/вимиканню</p>
+                        </div>
+                        <div class="grid-item energy-item">
+                            <h4>Оптимізація опалення</h4>
+                            <p>До <strong>20-30%</strong> завдяки "розумному" клімат-контролю</p>
+                        </div>
+                        <div class="grid-item energy-item">
+                            <h4>Усунення людського фактора</h4>
+                            <p>Система ніколи не забуває вимкнути світло чи знизити температуру</p>
+                        </div>
+                        <div class="grid-item energy-item">
+                            <h4>Інтелектуальне планування</h4>
+                            <p>Економія завдяки прогнозуванню на основі даних</p>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <div style="display: inline-block; background: linear-gradient(90deg, #ff6b6b, #ffc107); padding: 15px 30px; border-radius: 10px; color: white;">
+                            <h3 style="margin: 0;">Економія до 50% на комунальних витратах</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 9 -->
+            <div class="slide">
+                <div class="slide-counter">9/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">Висновок – Школа майбутнього сьогодні</h1>
+                    <p class="slide-subtitle">Інвестування в технології - інвестування в майбутнє дітей</p>
+                </div>
+                <div class="slide-content">
+                    <div class="conclusion-points">
+                        <div class="point">
+                            <span class="point-check">✅</span>
+                            <div>
+                                <strong>Економія коштів</strong> на комунальних послугах
+                            </div>
+                        </div>
+                        <div class="point">
+                            <span class="point-check">✅</span>
+                            <div>
+                                <strong>Підвищення безпеки</strong> учнів і вчителів
+                            </div>
+                        </div>
+                        <div class="point">
+                            <span class="point-check">✅</span>
+                            <div>
+                                <strong>Покращення якості навчання</strong> завдяки комфортному мікроклімату
+                            </div>
+                        </div>
+                        <div class="point">
+                            <span class="point-check">✅</span>
+                            <div>
+                                <strong>Інноваційний імідж</strong> навчального закладу
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 30px;">
+                        <div style="font-size: 4em; margin-bottom: 10px;">🚀</div>
+                        <p style="font-size: 1.3em; color: #333;">IoT та ШІ перетворюють школу на безпечне, комфортне та екологічно відповідальне середовище</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 10 -->
+            <div class="slide">
+                <div class="slide-counter">10/10</div>
+                <div class="slide-header">
+                    <h1 class="slide-title">Дякую за увагу!</h1>
+                    <p class="slide-subtitle">Запитання?</p>
+                </div>
+                <div class="slide-content">
+                    <div style="text-align: center; margin-top: 100px;">
+                        <div style="font-size: 5em; margin-bottom: 30px;">🙏</div>
+                        <p style="font-size: 1.2em; color: #555;">Розумна школа - це безпечне та ефективне майбутне освіти вже сьогодні</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="prevSlide()">← Попередній</button>
+            <button class="nav-btn" onclick="nextSlide()">Наступний →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = n;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            let newSlide = currentSlide + 1;
+            if (newSlide >= slides.length) newSlide = 0;
+            showSlide(newSlide);
+        }
+        
+        function prevSlide() {
+            let newSlide = currentSlide - 1;
+            if (newSlide < 0) newSlide = slides.length - 1;
+            showSlide(newSlide);
+        }
+        
+        // Додаємо обробку клавіш стрілок
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') nextSlide();
+            if (event.key === 'ArrowLeft') prevSlide();
+        });
+        
+        // Ініціалізація
+        showSlide(0);
+    </script>
+</body>
+</html>
